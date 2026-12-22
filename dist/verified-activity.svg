@@ -1,6 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="214" height="22" role="img" aria-label="verified activity: not run yet">
-<rect width="125" height="22" rx="4" fill="#21262d"/>
-<rect x="125" width="88" height="22" rx="4" fill="#6e7681"/>
-<rect x="121" width="8" height="22" fill="#6e7681"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="248" height="22" role="img" aria-label="verified activity: 100/100 verified">
+<title>verified activity: 100/100 verified</title>
+<rect width="127" height="22" rx="4" fill="#24292f"/>
+<rect x="127" width="121" height="22" rx="4" fill="#2ea043"/>
+<rect x="123" width="8" height="22" fill="#2ea043"/>
 <g fill="#fff" font-family="Verdana,DejaVu Sans,sans-serif" font-size="11" text-anchor="middle">
-<text x="63" y="15">verified activity</text><text x="170" y="15" font-weight="bold">not run yet</text></g></svg>
+<text x="64" y="15">verified activity</text>
+<text x="188" y="15" font-weight="bold">100/100 verified</text>
+</g>
+</svg>
