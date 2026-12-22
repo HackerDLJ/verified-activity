@@ -28,8 +28,8 @@ jobs:
   badge:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: HackerDLJ/verified-activity@main
+      - uses: actions/checkout@v7
+      - uses: HackerDLJ/verified-activity@v1
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
