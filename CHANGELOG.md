@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1
+
+- New product page with banner, setup steps and resources
+- Added privacy and support pages
+
 ## 1.0.0
 
 - Reusable GitHub Action with `score` and `verdict` outputs

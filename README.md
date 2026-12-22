@@ -1,18 +1,18 @@
 # Verified Activity
 
+Verified Activity checks whether your own commit history looks natural and turns the result into a badge for your profile. It runs in GitHub Actions every week, so the badge stays up to date by itself.
+
+![Verified Activity: a score out of 100 with the checks behind it](https://raw.githubusercontent.com/HackerDLJ/verified-activity/main/assets/banner.png)
+
 [![CI](https://github.com/HackerDLJ/verified-activity/actions/workflows/ci.yml/badge.svg)](https://github.com/HackerDLJ/verified-activity/actions/workflows/ci.yml)
-[![verified activity](https://raw.githubusercontent.com/HackerDLJ/verified-activity/main/dist/verified-activity.svg)](dist/verified-activity.md)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![verified activity](https://raw.githubusercontent.com/HackerDLJ/verified-activity/main/dist/verified-activity.svg)](https://github.com/HackerDLJ/verified-activity/blob/main/dist/verified-activity.md)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/HackerDLJ/verified-activity/blob/main/LICENSE)
 
-A GitHub Action that checks whether your own commit history looks natural and turns the result into a badge for your profile README.
+## Connect
 
-Contribution graphs can be filled with back-dated commits, so a green graph says little by itself. This action looks at the commit metadata behind it and shows how it reached its score.
+It's free, and there's no sign-up or server.
 
-**Works with GitHub** through GitHub Actions, the REST API and the GraphQL API.
-
-## Quick start
-
-Add `.github/workflows/verified-activity.yml` to your profile repository:
+**1. Add the workflow.** In your profile repository, create `.github/workflows/verified-activity.yml`:
 
 ```yaml
 name: Verified Activity
@@ -37,23 +37,22 @@ jobs:
           git diff --cached --quiet || (git commit -m "Update badge" && git push)
 ```
 
-Run it once from the **Actions** tab, then add this to your README:
+**2. Run it once.** Open the **Actions** tab, choose **Verified Activity**, then **Run workflow**.
+
+**3. Show the badge.** Add this line to your README:
 
 ```md
 ![verified activity](dist/verified-activity.svg)
 ```
 
-## Inputs and outputs
+## How it works
 
-| Input | Default | Purpose |
-|---|---|---|
-| `user` | repository owner | Account to check |
-| `token` | built-in token | Token used for reading; the default sees public activity |
-| `exclude` | none | Space-separated repository names to skip |
-| `out` | `dist` | Output folder |
-| `min-score` | `0` | Fail the step below this score |
+Contribution graphs can be filled with back-dated commits, so a green graph says little by itself. Verified Activity looks at the commit metadata behind it. It never reads your code.
 
-Outputs: `score` (0 to 100, empty if there is too little data) and `verdict`.
+1. **Reads** your public commit metadata through the REST API, and your contribution calendar through the GraphQL API.
+2. **Checks** it for signs of rewritten dates, machine-like patterns, repeated messages and more.
+3. **Scores** it from 0 to 100 and explains every point in a [readable report](https://github.com/HackerDLJ/verified-activity/blob/main/dist/verified-activity.md).
+4. **Updates** the badge in your repository each week.
 
 ## How the score works
 
@@ -72,20 +71,17 @@ It starts at 100. Each check can subtract points, and signed commits can win a f
 
 80 and above is **verified**, 55 to 79 is **mixed signals**, and below 55 is **not verified**. Fewer than 20 commits gives no score.
 
-## Limitations
+## Inputs and outputs
 
-- **The score is a signal, not proof.** The thresholds are hand-picked heuristics and have not been measured against a labelled dataset.
-- **It can be fooled.** Git lets anyone set both commit dates, so a careful forger can pass.
-- **Honest histories can score low.** Rebasing, imports and automated commits all look unusual.
-- **Coverage is partial.** It reads up to 500 commits per repository on the default branch and skips forks.
-- **It is for your own account.** Please don't use it to judge or accuse other people.
+| Input | Default | Purpose |
+|---|---|---|
+| `user` | repository owner | Account to check |
+| `token` | built-in token | Token used for reading; the default sees public activity |
+| `exclude` | none | Space-separated repository names to skip |
+| `out` | `dist` | Output folder |
+| `min-score` | `0` | Fail the step below this score |
 
-This is an independent project. It is not made, endorsed or certified by GitHub, and its "verified" result is unrelated to GitHub's own Verified badges. GitHub is a trademark of GitHub, Inc.
-
-## GitHub APIs used
-
-- **GraphQL:** account creation date and contribution calendar, in one request
-- **REST:** repository list and commit metadata
+Outputs: `score` (0 to 100, empty if there is too little data) and `verdict`.
 
 ## Command line
 
@@ -97,6 +93,21 @@ export GITHUB_TOKEN=...   # a read-only token
 verified-activity --user YOUR_NAME --exclude some-repo
 ```
 
-## Project files
+## Limitations
 
-[Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md) · [MIT License](LICENSE)
+- **The score is a signal, not proof.** The thresholds are hand-picked heuristics and have not been measured against a labelled dataset.
+- **It can be fooled.** Git lets anyone set both commit dates, so a careful forger can pass.
+- **Honest histories can score low.** Rebasing, imports and automated commits all look unusual.
+- **Coverage is partial.** It reads up to 500 commits per repository on the default branch and skips forks.
+- **It is for your own account.** Please don't use it to judge or accuse other people.
+
+This is an independent project. It is not made, endorsed or certified by GitHub, and its "verified" result is unrelated to GitHub's own Verified badges. GitHub is a trademark of GitHub, Inc.
+
+## Resources
+
+- [Support](https://github.com/HackerDLJ/verified-activity/blob/main/SUPPORT.md)
+- [Privacy](https://github.com/HackerDLJ/verified-activity/blob/main/PRIVACY.md)
+- [Security](https://github.com/HackerDLJ/verified-activity/blob/main/SECURITY.md)
+- [Contributing](https://github.com/HackerDLJ/verified-activity/blob/main/CONTRIBUTING.md)
+- [Changelog](https://github.com/HackerDLJ/verified-activity/blob/main/CHANGELOG.md)
+- [MIT License](https://github.com/HackerDLJ/verified-activity/blob/main/LICENSE)
