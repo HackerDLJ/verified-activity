@@ -1,0 +1,20 @@
+name: Bug report
+description: Something is broken or a score looks wrong
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: Report output
+      description: Paste verified-activity.md. Remove anything you want to keep private, and never paste a token.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      placeholder: "1.0.0"

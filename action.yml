@@ -1,0 +1,45 @@
+name: Verified Activity
+description: Check that your own GitHub activity looks real and generate a badge for your profile README.
+author: HackerDLJ
+branding:
+  icon: check-circle
+  color: green
+inputs:
+  user:
+    description: GitHub username to check. Use your own account.
+    default: ${{ github.repository_owner }}
+  token:
+    description: Token used to read commit metadata. The built-in token sees public activity.
+    default: ${{ github.token }}
+  exclude:
+    description: Space-separated repository names to skip entirely.
+    default: ""
+  out:
+    description: Folder for the badge and reports.
+    default: dist
+  min-score:
+    description: Fail the step if the score is below this number.
+    default: "0"
+outputs:
+  score:
+    description: Score from 0 to 100, or empty when there is not enough data.
+    value: ${{ steps.check.outputs.score }}
+  verdict:
+    description: verified, mixed signals, not verified, or not enough data.
+    value: ${{ steps.check.outputs.verdict }}
+runs:
+  using: composite
+  steps:
+    - id: check
+      shell: bash
+      env:
+        GITHUB_TOKEN: ${{ inputs.token }}
+        PYTHONPATH: ${{ github.action_path }}/src
+        VA_USER: ${{ inputs.user }}
+        VA_EXCLUDE: ${{ inputs.exclude }}
+        VA_OUT: ${{ inputs.out }}
+        VA_MIN: ${{ inputs.min-score }}
+      run: |
+        read -ra exclude <<< "$VA_EXCLUDE"
+        python3 -m verified_activity --user "$VA_USER" --out "$VA_OUT" \
+          --min-score "$VA_MIN" --exclude "${exclude[@]}"

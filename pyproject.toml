@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "verified-activity"
+description = "Check that your own GitHub activity looks real and generate a badge."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Luke Jebasundar D" }]
+keywords = ["github", "badge", "github-actions", "contributions"]
+dynamic = ["version"]
+
+[project.urls]
+Repository = "https://github.com/HackerDLJ/verified-activity"
+Issues = "https://github.com/HackerDLJ/verified-activity/issues"
+
+[project.scripts]
+verified-activity = "verified_activity.cli:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "verified_activity.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
