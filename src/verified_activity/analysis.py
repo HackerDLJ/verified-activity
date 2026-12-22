@@ -124,7 +124,7 @@ def _calendar(commits: list[Commit], account: Account) -> Check | None:
     pct = len(green & committed) / len(green)
     return Check("Calendar match", "info",
                  f"{pct:.0%} of your {len(green)} green days have a commit in the repos checked "
-                 "(private work and reviews explain the rest)")
+                 "(private work, reviews, forks and skipped repos can account for others)")
 
 
 def analyse(account: Account, commits: list[Commit], now: datetime | None = None) -> Report:
