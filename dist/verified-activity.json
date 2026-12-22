@@ -1,7 +1,7 @@
 {
   "score": 100,
   "verdict": "verified",
-  "commits": 542,
+  "commits": 543,
   "repos": 28,
   "checks": [
     {
@@ -19,7 +19,7 @@
     {
       "name": "Calendar match",
       "status": "info",
-      "detail": "42% of your 109 green days have a commit in the repos checked (private work and reviews explain the rest)",
+      "detail": "42% of your 109 green days have a commit in the repos checked (private work, reviews, forks and skipped repos can account for others)",
       "penalty": 0
     },
     {
