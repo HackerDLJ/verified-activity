@@ -32,5 +32,6 @@ jobs:
           git add dist
           git diff --cached --quiet && exit 0
           git commit -m "Update verified activity badge"
-          git pull --rebase
+          # Another run may have saved its result first. These files are generated, so keep the newer ones.
+          git pull --rebase -X theirs
           git push
