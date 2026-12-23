@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Clearer wording for the commit timing and author email checks
+
 ## 1.1.0
 
 - New animated badge drawn with contribution squares
