@@ -1,7 +1,7 @@
 {
   "score": 100,
   "verdict": "verified",
-  "commits": 576,
+  "commits": 578,
   "repos": 29,
   "checks": [
     {
@@ -49,7 +49,7 @@
     {
       "name": "Signed commits",
       "status": "pass",
-      "detail": "22% of commits carry a verified signature",
+      "detail": "21% of commits carry a verified signature",
       "penalty": -4
     }
   ]

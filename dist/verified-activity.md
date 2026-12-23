@@ -1,6 +1,6 @@
 # Verified activity: HackerDLJ
 
-**100/100 - verified** (576 commits across 29 repos)
+**100/100 - verified** (578 commits across 29 repos)
 
 | Check | Result | Detail |
 |---|---|---|
@@ -11,6 +11,6 @@
 | Bursts | pass | no single day dominates |
 | Message variety | pass | messages are varied |
 | Author emails | pass | 1 personal email(s) plus noreply |
-| Signed commits | pass | 22% of commits carry a verified signature |
+| Signed commits | pass | 21% of commits carry a verified signature |
 
 Checks read commit metadata only. A high score is evidence, not proof, and a low one can have innocent causes such as imported repos or heavy rebasing.
