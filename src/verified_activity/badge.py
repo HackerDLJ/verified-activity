@@ -27,7 +27,7 @@ SHADES = {  # four shades, then the colour of the passing light
 }
 STEP, ROWS, BAR = 7, 13, 20  # every square in the badge sits on this one grid
 GRID, EMPTY = "#171e27", "#28313d"
-GREYS = ("#0f141b", "#121820", "#1e2732", "#252f3b")  # mixed into the grid so that it looks alive, not printed
+GREYS = ("#0e1319", "#11161d", "#141a22")  # mixed into the grid so that it looks alive, not printed
 STYLE = """
 .b{fill-opacity:0;animation:b 9s linear infinite}
 @keyframes b{1.3%{fill-opacity:1}9%,to{fill-opacity:0}}
@@ -59,9 +59,9 @@ def _greys(columns: int) -> str:
     chance, paths = random.Random(11), [""] * len(GREYS)
     for column in range(columns):
         for row in range(ROWS):
-            pick = chance.random()  # about a third stay as they are, most of the rest go darker
-            if pick < .66:
-                paths[0 if pick < .22 else 1 if pick < .42 else 2 if pick < .57 else 3] += _square(column, row)
+            pick = chance.random()  # some stay as they are and the rest go darker, never brighter
+            if pick < .62:
+                paths[0 if pick < .26 else 1 if pick < .44 else 2] += _square(column, row)
     return "".join(_paint(path, grey) for path, grey in zip(paths, GREYS, strict=True))
 
 
