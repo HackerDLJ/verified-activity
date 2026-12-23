@@ -56,8 +56,8 @@ def _timing(commits: list[Commit]) -> Check:
         return Check("Commit timing", "warn",
                      f"{ratio:.0%} of commits show a date gap over {SKEW_DAYS} days "
                      "(rebases and imports cause this)", 12)
-    late = "no commits show" if not ratio else "almost no commits show" if ratio < .005 else f"only {ratio:.0%} of commits show"
-    return Check("Commit timing", "pass", f"{late} a date gap over {SKEW_DAYS} days")
+    share = "no" if not ratio else "almost no" if ratio < .005 else f"only {ratio:.0%} of"
+    return Check("Commit timing", "pass", f"{share} commits show a date gap over {SKEW_DAYS} days")
 
 
 def _dates(commits: list[Commit], account: Account, now: datetime) -> Check:
@@ -105,7 +105,8 @@ def _emails(commits: list[Commit]) -> Check:
     personal = {c.email.lower() for c in commits if c.email and "noreply" not in c.email}
     if len(personal) > 6:
         return Check("Author emails", "warn", f"{len(personal)} different personal emails used", 6)
-    return Check("Author emails", "pass", f"{len(personal)} personal email{'' if len(personal) == 1 else 's'} plus noreply")
+    emails = "email" if len(personal) == 1 else "emails"
+    return Check("Author emails", "pass", f"{len(personal)} personal {emails} plus noreply")
 
 
 def _signatures(commits: list[Commit]) -> Check:
