@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- New animated badge drawn with contribution squares. It stays still for people who prefer reduced motion.
+
 ## 1.0.1
 
 - New product page with banner, setup steps and resources

@@ -71,8 +71,11 @@ class CliTests(unittest.TestCase):
         self.assertEqual(self.run_cli()[0], 2)
 
     def test_badge_is_valid_xml_for_every_verdict(self):
-        for score in (None, 10, 60, 100):
-            ET.fromstring(badge_svg(Report(score, "a & b", 1)))
+        for score in (None, 0, 10, 60, 100):
+            svg = badge_svg(Report(score, "a & b", 1))
+            ET.fromstring(svg)
+            self.assertIn("prefers-reduced-motion", svg)
+            self.assertEqual("animation-delay" in svg, score is not None)
 
     def test_bad_token_gives_clear_error(self):
         def opener(request, timeout):
