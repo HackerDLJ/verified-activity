@@ -1,13 +1,13 @@
 {
   "score": 100,
   "verdict": "verified",
-  "commits": 578,
+  "commits": 600,
   "repos": 29,
   "checks": [
     {
       "name": "Commit timing",
       "status": "pass",
-      "detail": "only 0% of commits show a date gap over 7 days",
+      "detail": "no commits show a date gap over 7 days",
       "penalty": 0
     },
     {
@@ -43,7 +43,7 @@
     {
       "name": "Author emails",
       "status": "pass",
-      "detail": "1 personal email(s) plus noreply",
+      "detail": "1 personal email plus noreply",
       "penalty": 0
     },
     {
