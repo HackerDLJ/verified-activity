@@ -1,8 +1,10 @@
 # Changelog
 
-## Unreleased
+## 1.1.0
 
-- New animated badge drawn with contribution squares. It stays still for people who prefer reduced motion.
+- New animated badge drawn with contribution squares
+- The badge turns green, yellow or red to match the score, and its bar fills up to match too
+- It stays still for people who prefer reduced motion
 
 ## 1.0.1
 

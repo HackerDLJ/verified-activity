@@ -5,8 +5,9 @@ Verified Activity checks whether your own commit history looks natural and turns
 ![Verified Activity: a score out of 100 with the checks behind it](https://raw.githubusercontent.com/HackerDLJ/verified-activity/main/assets/banner.png)
 
 [![CI](https://github.com/HackerDLJ/verified-activity/actions/workflows/ci.yml/badge.svg)](https://github.com/HackerDLJ/verified-activity/actions/workflows/ci.yml)
-[![verified activity](https://raw.githubusercontent.com/HackerDLJ/verified-activity/main/dist/verified-activity.svg)](https://github.com/HackerDLJ/verified-activity/blob/main/dist/verified-activity.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/HackerDLJ/verified-activity/blob/main/LICENSE)
+
+[![Verified Activity: the author's own live badge](https://raw.githubusercontent.com/HackerDLJ/verified-activity/main/dist/verified-activity.svg)](https://github.com/HackerDLJ/verified-activity/blob/main/dist/verified-activity.md)
 
 ## Connect
 
@@ -44,6 +45,16 @@ jobs:
 ```md
 ![verified activity](dist/verified-activity.svg)
 ```
+
+## The badge
+
+It's drawn with contribution squares and animates by itself. The colour follows the score, and it stays still for people who turn off animations.
+
+| Score | Badge |
+|---|---|
+| 80 to 100 | ![Verified, 92 out of 100](https://raw.githubusercontent.com/HackerDLJ/verified-activity/main/assets/badge-92.svg) |
+| 55 to 79 | ![Mixed signals, 63 out of 100](https://raw.githubusercontent.com/HackerDLJ/verified-activity/main/assets/badge-63.svg) |
+| 0 to 54 | ![Not verified, 24 out of 100](https://raw.githubusercontent.com/HackerDLJ/verified-activity/main/assets/badge-24.svg) |
 
 ## How it works
 
