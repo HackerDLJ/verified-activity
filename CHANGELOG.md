@@ -1,7 +1,9 @@
 # Changelog
 
-## Unreleased
+## 1.2.0
 
+- New light badge, `verified-activity-light.svg`, saved next to the dark one
+- The README shows how to let the badge follow GitHub's light and dark mode. Badges already in use keep working as they are
 - Clearer wording for the commit timing and author email checks
 
 ## 1.1.0
