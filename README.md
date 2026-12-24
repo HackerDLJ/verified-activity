@@ -7,7 +7,7 @@ Verified Activity checks whether your own commit history looks natural and turns
 [![CI](https://github.com/HackerDLJ/verified-activity/actions/workflows/ci.yml/badge.svg)](https://github.com/HackerDLJ/verified-activity/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/HackerDLJ/verified-activity/blob/main/LICENSE)
 
-[![Verified Activity: the author's own live badge](https://raw.githubusercontent.com/HackerDLJ/verified-activity/main/dist/verified-activity.svg)](https://github.com/HackerDLJ/verified-activity/blob/main/dist/verified-activity.md)
+<a href="https://github.com/HackerDLJ/verified-activity/blob/main/dist/verified-activity.md"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/HackerDLJ/verified-activity/main/dist/verified-activity-light.svg"><img src="https://raw.githubusercontent.com/HackerDLJ/verified-activity/main/dist/verified-activity.svg" alt="Verified Activity: the author's own live badge"></picture></a>
 
 ## Connect
 
@@ -30,7 +30,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: HackerDLJ/verified-activity@v1.1.0
+      - uses: HackerDLJ/verified-activity@v1.2.0
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -40,10 +40,13 @@ jobs:
 
 **2. Run it once.** Open the **Actions** tab, choose **Verified Activity**, then **Run workflow**.
 
-**3. Show the badge.** Add this line to your README:
+**3. Show the badge.** Add this to your README. It follows each visitor's light or dark mode:
 
-```md
-![verified activity](dist/verified-activity.svg)
+```html
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="dist/verified-activity-light.svg">
+  <img src="dist/verified-activity.svg" alt="verified activity">
+</picture>
 ```
 
 ## The badge
@@ -52,9 +55,9 @@ It's drawn with contribution squares and animates by itself. The colour follows 
 
 | Score | Badge |
 |---|---|
-| 80 to 100 | ![Verified, 92 out of 100](https://raw.githubusercontent.com/HackerDLJ/verified-activity/main/assets/badge-92.svg) |
-| 55 to 79 | ![Mixed signals, 63 out of 100](https://raw.githubusercontent.com/HackerDLJ/verified-activity/main/assets/badge-63.svg) |
-| 0 to 54 | ![Not verified, 24 out of 100](https://raw.githubusercontent.com/HackerDLJ/verified-activity/main/assets/badge-24.svg) |
+| 80 to 100 | <picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/HackerDLJ/verified-activity/main/assets/badge-92-light.svg"><img src="https://raw.githubusercontent.com/HackerDLJ/verified-activity/main/assets/badge-92.svg" alt="Verified, 92 out of 100"></picture> |
+| 55 to 79 | <picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/HackerDLJ/verified-activity/main/assets/badge-63-light.svg"><img src="https://raw.githubusercontent.com/HackerDLJ/verified-activity/main/assets/badge-63.svg" alt="Mixed signals, 63 out of 100"></picture> |
+| 0 to 54 | <picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/HackerDLJ/verified-activity/main/assets/badge-24-light.svg"><img src="https://raw.githubusercontent.com/HackerDLJ/verified-activity/main/assets/badge-24.svg" alt="Not verified, 24 out of 100"></picture> |
 
 ## How it works
 

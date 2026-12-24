@@ -3,6 +3,7 @@ import contextlib
 import io
 import json
 import os
+import re
 import tempfile
 import unittest
 import urllib.error
@@ -56,8 +57,8 @@ class CliTests(unittest.TestCase):
             self.assertEqual(code, 0)
             self.assertEqual(json.loads(Path(tmp, "verified-activity.json").read_text())["commits"], 80)
             self.assertIn("verdict=verified", actions.read_text())
-            for name in ("svg", "md", "json"):
-                self.assertNotIn("private@example.com", Path(tmp, f"verified-activity.{name}").read_text())
+            for name in (".svg", "-light.svg", ".md", ".json"):
+                self.assertNotIn("private@example.com", Path(tmp, f"verified-activity{name}").read_text())
 
     def test_excluded_and_forked_repos_are_never_requested(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -76,6 +77,17 @@ class CliTests(unittest.TestCase):
             ET.fromstring(svg)
             self.assertIn("prefers-reduced-motion", svg)
             self.assertEqual("animation-delay" in svg, score is not None)
+
+    def test_light_badge_only_changes_colours(self):
+        def bare(svg):
+            return re.sub(r"#[0-9a-f]{6}\b", "", svg)
+        for score in (None, 0, 60, 100):
+            report = Report(score, "a & b", 1)
+            dark, light = badge_svg(report), badge_svg(report, light=True)
+            ET.fromstring(light)
+            self.assertEqual(bare(dark), bare(light))
+            self.assertNotIn("#0d1117\" ", light)  # the dark background is gone
+            self.assertIn("#ffffff", light)
 
     def test_bad_token_gives_clear_error(self):
         def opener(request, timeout):

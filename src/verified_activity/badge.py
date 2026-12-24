@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import math
 import random
+import re
 from html import escape
 
 DIGITS = {
@@ -24,6 +25,13 @@ SHADES = {  # four shades, then the colour of the passing light
     "amber": ("#9e6a03", "#d29922", "#bb8009", "#e3b341", "#fff3cf"),
     "red": ("#da3633", "#f85149", "#c93c37", "#ff7b72", "#ffe3e0"),
     "grey": ("#6e7681", "#8b949e", "#6e7681", "#8b949e", "#c9d1d9"),
+}
+LIGHT_MODE = {  # each colour of the dark badge, and what it becomes on white
+    "#0d1117": "#ffffff", "#171e27": "#eef1f4", "#0e1319": "#e4e9ee", "#11161d": "#eaedf1", "#141a22": "#f3f5f7",
+    "#28313d": "#cdd5dd", "#30363d": "#c5ced8", "#f0f6fc": "#0d1117", "#a9b3bf": "#57606a",
+    "#26a641": "#1f883d", "#39d353": "#2da44e", "#2ea043": "#1a7f37", "#4ae168": "#37b35a", "#d6ffe0": "#0a4f22",
+    "#9e6a03": "#9a6700", "#d29922": "#bf8700", "#bb8009": "#9a6700", "#e3b341": "#bf8700", "#fff3cf": "#633c01",
+    "#ff7b72": "#cf222e", "#ffe3e0": "#82071e", "#c9d1d9": "#424a53",
 }
 STEP, ROWS, BAR = 7, 13, 20  # every square in the badge sits on this one grid
 GRID, EMPTY = "#171e27", "#28313d"
@@ -139,3 +147,8 @@ def draw(score: int | None, verdict: str, tone: str) -> str:
         f'<text x="{text * STEP + 1}" y="65" class="v">{escape(verdict[:1].upper() + verdict[1:])}</text>{total}</g>\n'
         '</svg>\n'
     )
+
+
+def lighten(svg: str) -> str:
+    """The same badge for GitHub's light mode."""
+    return re.sub(r"#[0-9a-f]{6}\b", lambda m: LIGHT_MODE.get(m[0], m[0]), svg)

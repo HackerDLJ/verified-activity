@@ -80,6 +80,7 @@ def run(client: Client, user: str, repos: list[str] | None, exclude: set[str]) -
 def write_outputs(user: str, report: Report, out: Path) -> None:
     out.mkdir(parents=True, exist_ok=True)
     (out / "verified-activity.svg").write_text(badge_svg(report))
+    (out / "verified-activity-light.svg").write_text(badge_svg(report, light=True))
     (out / "verified-activity.md").write_text(markdown(user, report))
     (out / "verified-activity.json").write_text(as_json(report))
 

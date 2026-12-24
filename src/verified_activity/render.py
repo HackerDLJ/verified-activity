@@ -6,19 +6,20 @@ import json
 from dataclasses import asdict
 
 from .analysis import MIXED_AT, VERIFIED_AT, Report
-from .badge import draw
+from .badge import draw, lighten
 
 STATUS_LABEL = {"pass": "pass", "warn": "warn", "flag": "FLAG", "info": "info"}
 
 
-def badge_svg(report: Report) -> str:
+def badge_svg(report: Report, light: bool = False) -> str:
     if report.score is None:
         tone = "grey"
     elif report.score >= VERIFIED_AT:
         tone = "green"
     else:
         tone = "amber" if report.score >= MIXED_AT else "red"
-    return draw(report.score, report.verdict, tone)
+    svg = draw(report.score, report.verdict, tone)
+    return lighten(svg) if light else svg
 
 
 def markdown(user: str, report: Report) -> str:
